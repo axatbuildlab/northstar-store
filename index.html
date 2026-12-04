@@ -1,19 +1,119 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Northstar Store</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>North Star Store</title>
+  <meta name="description" content="Discover everyday essentials at North Star Store.">
   <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <header><a class="brand" href="#">northstar<span>.</span></a><input id="search" placeholder="Search products"><button id="cartButton">Cart <b id="cartCount">0</b></button></header>
+
+  <div class="announcement">
+    Welcome to North Star Store
+  </div>
+
+  <header class="header">
+    <div class="search-container">
+      <input type="search" id="search"
+        placeholder="Search for products, brands and more..."
+        aria-label="Search products">
+      <button type="button" aria-label="Search">🔍</button>
+    </div>
+
+    <div class="header-bottom">
+      <a href="#" class="logo">NORTH <span>STAR</span></a>
+      <button id="cartButton" class="cart-button">
+        🛒 Cart <span id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
   <main>
-    <section class="hero"><p>EVERYDAY ESSENTIALS</p><h1>Good things.<br>Made simple.</h1><span>Demo store powered by JavaScript</span></section>
-    <section class="shop"><div class="heading"><h2>Shop products</h2><select id="category"><option>All</option><option>Fashion</option><option>Home</option><option>Tech</option></select></div><div id="products" class="grid"></div></section>
+    <section class="hero">
+      <div class="hero-content">
+        <p>WELCOME TO NORTH STAR</p>
+        <h1>Good Things.<br>Made Simple.</h1>
+        <p>Discover products for your everyday lifestyle.</p>
+        <a href="#shop" class="shop-button">Explore Now →</a>
+      </div>
+    </section>
+
+    <section id="shop" class="shop-section">
+      <div class="section-heading">
+        <h2>Shop by Category</h2>
+        <p>Find everything you need in one place.</p>
+      </div>
+
+      <div class="category-list">
+        <button class="category-button active" data-category="All">All</button>
+        <button class="category-button" data-category="Fashion">Fashion</button>
+        <button class="category-button" data-category="Tech">Electronics</button>
+        <button class="category-button" data-category="Home">Home</button>
+      </div>
+
+      <div class="product-heading">
+        <h2>Good Things. Made Simple.</h2>
+        <span>Explore Products</span>
+      </div>
+
+      <div class="product-controls">
+        <select id="category" aria-label="Filter category">
+          <option value="All">All Categories</option>
+          <option value="Fashion">Fashion</option>
+          <option value="Tech">Electronics</option>
+          <option value="Home">Home</option>
+        </select>
+
+        <button type="button" id="filterButton">⚙ Filters</button>
+
+        <select id="sort" aria-label="Sort products">
+          <option value="default">Sort By</option>
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+          <option value="newest">Newest First</option>
+          <option value="rating">Customer Rating</option>
+        </select>
+      </div>
+
+      <div id="products" class="product-grid">
+        <!-- Products will load through app.js -->
+      </div>
+    </section>
   </main>
-  <aside id="cartPanel" class="cart hidden"><div class="cartHead"><h2>Your cart</h2><button id="closeCart">✕</button></div><div id="cartItems"></div><div class="total">Total: <b id="cartTotal">₹0</b></div><button id="checkout">Demo checkout</button><small>Demo only: no real payment is processed.</small></aside>
+
+  <div id="cartPanel" class="cart-panel hidden">
+    <div class="cart-header">
+      <h2>My Shopping Cart</h2>
+      <button id="closeCart" aria-label="Close cart">✕</button>
+    </div>
+
+    <div id="cartItems" class="cart-items">
+      Your cart is empty.
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <button id="checkout" class="checkout-button">
+        Proceed to Checkout
+      </button>
+    </div>
+  </div>
+
+  <nav class="bottom-navigation">
+    <a href="#">🏠 <span>Home</span></a>
+    <a href="#shop">🔍 <span>Explore</span></a>
+    <button type="button" id="bottomCartButton">🛒 <span>Cart</span></button>
+    <button type="button" id="profileButton">👤 <span>Profile</span></button>
+  </nav>
+
   <div id="toast" class="toast"></div>
-  <script src="app.js"></script>
+
 </body>
 </html>
